@@ -12,7 +12,7 @@
 - [ ] **2. Google Search Console** — [search.google.com/search-console](https://search.google.com/search-console)
   - Cadastrar o domínio `fenicks.com.br` (verificação via DNS no Registro.br)
   - Enviar o sitemap: `https://www.fenicks.com.br/sitemap.xml`
-  - O sitemap ajuda o Google a descobrir as 6 páginas novas, mas não garante a
+  - O sitemap ajuda o Google a descobrir as 7 páginas novas, mas não garante a
     indexação; acompanhar cobertura, impressões e eventuais erros no Search Console.
 
 ## Fase B — Presença no Google (maior impacto em clientes)
@@ -26,7 +26,7 @@
 
 - [ ] **4. GA4 (Google Analytics)** — [analytics.google.com](https://analytics.google.com)
   - Criar a propriedade (grátis) e copiar o Measurement ID (formato `G-XXXXXXXX`)
-  - **Passar o ID ao Claude** → ele troca o placeholder nos 7 arquivos (index + 6 páginas de serviço)
+  - **Passar o ID ao Claude** → ele troca o placeholder nos 8 arquivos (index + 7 páginas de serviço)
   - Sem isso não medimos visitas, cliques nem leads.
 
 ## Fase D — Melhorias de proteção e alcance

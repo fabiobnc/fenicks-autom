@@ -53,6 +53,7 @@ Use os mesmos nomes das páginas do site:
 | Instalação de drywall e divisórias | Instalação de paredes de drywall e divisórias para escritórios e ambientes comerciais. |
 | Instalação elétrica e cabeamento | Pontos elétricos, rede e organização de cabeamento para escritórios (pequenas reformas). |
 | Gestão de obras / reforma de escritório | Planejamento e execução de reformas corporativas com supervisão técnica e relatórios. |
+| Automação corporativa | Cenas, iluminação, climatização, controle de acesso e alertas integrados para escritórios e ambientes corporativos. |
 
 ## 4. Descrição da empresa (campo "Descrição")
 
