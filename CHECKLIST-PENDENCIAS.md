@@ -12,7 +12,8 @@
 - [ ] **2. Google Search Console** — [search.google.com/search-console](https://search.google.com/search-console)
   - Cadastrar o domínio `fenicks.com.br` (verificação via DNS no Registro.br)
   - Enviar o sitemap: `https://www.fenicks.com.br/sitemap.xml`
-  - É o que faz o Google indexar as 6 páginas de serviço novas.
+  - O sitemap ajuda o Google a descobrir as 6 páginas novas, mas não garante a
+    indexação; acompanhar cobertura, impressões e eventuais erros no Search Console.
 
 ## Fase B — Presença no Google (maior impacto em clientes)
 

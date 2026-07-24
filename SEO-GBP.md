@@ -3,9 +3,9 @@
 > Passo a passo para criar e otimizar o perfil em [google.com/business](https://www.google.com/business/).
 > Documento interno — fica na raiz do repositório, fora de `docs/`, portanto não é publicado no site.
 >
-> Por que isso importa: o GBP é o fator nº 1 do "mapinha" do Google (Local Pack).
-> Estudos de 2025/2026 mostram que a **categoria principal correta** é o fator individual
-> mais forte — e a categoria errada é o erro mais prejudicial. Avaliações vêm logo atrás.
+> Por que isso importa: o GBP é a principal presença da empresa no Google Maps e no
+> resultado local. Categoria, área atendida, dados consistentes, avaliações e atividade
+> do perfil ajudam o Google e os clientes a entenderem o negócio.
 
 ## 1. Criação do perfil (modelo correto)
 
@@ -13,9 +13,11 @@
 2. Nome da empresa: **Fenicks** (exatamente como no site — sem acrescentar cidade ou
    palavras-chave no nome; o Google pune "Fenicks Montagem de Móveis Osasco").
 3. Tipo: **empresa de serviços com área de cobertura** (service-area business).
-   - Informe o endereço da sede em Osasco para verificação.
-   - Se clientes NÃO visitam o escritório, marque a opção de **ocultar o endereço**
-     e cadastre apenas a área de cobertura.
+   - Informe o endereço real da sede em Osasco somente para a verificação do Google.
+   - Como o endereço é residencial e clientes não são atendidos no local, marque a
+     opção de **ocultar o endereço** e exiba publicamente apenas a área de cobertura.
+   - No site e nos dados estruturados, publique apenas `Osasco/SP`; não inclua rua,
+     número ou CEP residencial.
 4. Área de cobertura: comece com **Osasco, Barueri, Carapicuíba, São Paulo (capital),
    Grande São Paulo**. O Google limita a ~20 áreas; priorize onde há mais clientes.
    (Não coloque "Brasil" — área ampla demais dilui a relevância local.)
@@ -34,8 +36,9 @@
   - `Eletricista` (*Electrician*)
   - `Empreiteira` (*Contractor*) — se disponível
 
-> Regra: a categoria principal deve refletir o serviço que você MAIS quer vender.
-> Se a estratégia mudar (ex.: focar reformas), troque a principal — não acumule.
+> Regra: a categoria principal deve representar a atividade principal da empresa na
+> prática, e não funcionar apenas como palavra-chave. Se a operação realmente mudar
+> de foco (ex.: reformas passarem a ser o serviço principal), reavalie a categoria.
 
 ## 3. Serviços a cadastrar
 
@@ -80,12 +83,13 @@ Sugestão (598 caracteres — o limite é 750; edite à vontade):
 - **WhatsApp/telefone:** mantenha exatamente (11) 98873-2516 em todo lugar
   (site, GBP, Instagram) — consistência de NAP (nome, endereço, telefone) é sinal local.
 
-## 6. Avaliações (o segundo fator mais importante)
+## 6. Avaliações
 
-Metas práticas, baseadas em estudos do setor:
-- **Primeira meta: 10 avaliações** — é onde estudos detectam o primeiro salto de ranking.
-- **Ritmo > volume:** melhor 1 avaliação por semana durante 3 meses do que 12 de uma vez.
-  Perfis sem avaliações novas por ~3 semanas tendem a perder posição.
+Metas práticas para construir confiança e histórico no perfil:
+- **Primeira meta operacional: 10 avaliações autênticas** — não é garantia de posição,
+  mas já oferece prova social suficiente para o perfil não parecer vazio.
+- **Regularidade > campanha isolada:** é mais natural pedir avaliações ao longo do
+  relacionamento com os clientes do que concentrar muitos pedidos de uma só vez.
 - **Responda todas** (positivas e negativas), em até 48h, assinando como Fenicks.
 - ⚠️ **Nunca** filtre quem vai avaliar ("só pede pra quem gostou") nem ofereça
   brinde/desconto por avaliação — é proibido pelo Google e as avaliações somem.
@@ -119,7 +123,8 @@ Publique 1 por semana:
 
 ## 8. Depois do GBP (próximos sinais locais)
 
-1. **Bing Places** (grátis, alimenta ChatGPT/Copilot/Alexa) — importa direto do GBP.
+1. **Bing Places** (grátis) — amplia a presença da empresa no Bing e permite importar
+   os dados já cadastrados no Google Business Profile.
 2. **Página do Facebook** com os mesmos dados (já está pendente no STATUS-PROJETO.md).
 3. Quando o Instagram estiver ativo, mantenha o telefone e "Osasco/SP" na bio.
 

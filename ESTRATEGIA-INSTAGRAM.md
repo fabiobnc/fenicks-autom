@@ -1,7 +1,7 @@
 # Estratégia de Instagram — Fenicks
 
 > Documento interno de trabalho. Não é publicado no site (fica fora da pasta `docs/`).
-> Perfil: [@fenicks__](https://www.instagram.com/fenicks__/) · Última revisão: 07/07/2026
+> Perfil: [@fenicks__](https://www.instagram.com/fenicks__/) · Última revisão: 24/07/2026
 
 ---
 
@@ -29,7 +29,9 @@ A ordem importa: primeiro arrumar a casa, depois atrair gente para ela.
    ```
 2. **Foto de perfil**: logo da Fenicks com fundo limpo (legível em tamanho pequeno).
 3. **Destaques (Stories fixos)**: criar capas padronizadas para: `Obras` · `Mobiliário` · `Antes/Depois` · `Clientes` · `Orçamento`.
-4. **Higiene de seguidores**: parar de seguir em massa é penalizado pelo Instagram — deixar de seguir aos poucos (20–50/dia). Manter apenas: clientes, fornecedores, parceiros, perfis do setor.
+4. **Higiene de seguidores**: evitar ações em massa ou comportamento automatizado.
+   Se for revisar as contas seguidas, fazer isso gradualmente e manter principalmente
+   clientes, fornecedores, parceiros e perfis relevantes do setor.
 5. **Vincular tudo no Business Manager**: Facebook + Instagram + WhatsApp Business (o botão de WhatsApp no perfil comercial gera lead direto).
 
 ## 3. Pilares de conteúdo (o que postar)
@@ -45,7 +47,8 @@ Mix recomendado para B2B de obras: **~60% educativo/bastidores, ~40% institucion
 | **Institucional** | Serviços, diferenciais, chamada para orçamento | Post estático | 1x a cada 2 semanas |
 
 Regras de ouro:
-- **Reels > foto estática** para alcançar quem não segue a página (é onde o Instagram distribui de graça).
+- **Testar Reels como formato de descoberta**, comparando o alcance de não-seguidores
+  com carrosséis e fotos; repetir os formatos que os Insights mostrarem como mais eficientes.
 - Todo post termina com chamada para ação: "Chama no WhatsApp (link na bio)".
 - Legenda com contexto: cidade, tipo de serviço, prazo. Isso também educa o algoritmo sobre o nicho.
 - Hashtags: 5–10 relevantes e específicas (`#mobiliariocorporativo #obrascorporativas #manutencaopredial #escritoriocorporativo #facilities #osasco #grandesaopaulo`), não 30 genéricas.
@@ -94,7 +97,8 @@ Pré-requisitos antes de gastar R$1:
 Estratégia inicial de baixo risco:
 1. **Impulsionar o melhor post orgânico** (o de maior alcance de não-seguidores) — R$10–20/dia por 7 dias, público: Grande SP, interesses em facilities/arquitetura corporativa/gestão predial.
 2. Objetivo de campanha: **mensagens no WhatsApp** (não "curtidas" — curtida não paga boleto).
-3. Medir custo por conversa iniciada. Abaixo de ~R$15/conversa em B2B é bom começo.
+3. Medir custo por conversa iniciada e estabelecer o primeiro benchmark com dados
+   próprios; custo aceitável depende da qualidade do lead e do valor dos contratos fechados.
 
 ## 8. Metas (revisar mensalmente)
 

@@ -2,7 +2,7 @@
 
 > Documento interno de acompanhamento. Fica na raiz do repositório (fora de `docs/`),
 > portanto **não é publicado no site** — mas é visível no GitHub.
-> Última atualização: 08/07/2026
+> Última atualização: 24/07/2026
 
 ## O que é este projeto
 
@@ -34,7 +34,7 @@ Principais achados:
 - Concorrentes/referências mapeados: Interiores Corporativos, SP Predial, Renovo (diretos);
   Marelli, Bortolini, Work Solution, Concept (fabricantes, referência de posicionamento).
 
-## Já feito (commit de 08/07/2026)
+## Já feito (até 23/07/2026)
 
 - [x] `<h1>` do hero agora é "Gestão de obras, mobiliário corporativo e manutenção predial" (SEO), sem limitar público
 - [x] Link do Instagram (`@fenicks__`) e WhatsApp no rodapé, com rastreamento de clique
@@ -50,7 +50,7 @@ Principais achados:
 | # | Tarefa | Onde | Observação |
 |---|---|---|---|
 | 1 | Criar propriedade **GA4** e pegar o ID `G-...` | [analytics.google.com](https://analytics.google.com) | Grátis. Depois avisar o Claude para trocar `G-XXXXXXXXXX` nos 7 arquivos (index + 6 páginas de serviço). Correção nº 1: sem isso não medimos nada |
-| 2 | Cadastrar site no **Google Search Console** e enviar o sitemap | [search.google.com/search-console](https://search.google.com/search-console) | Verificar o domínio e submeter `https://www.fenicks.com.br/sitemap.xml` (já inclui as páginas de serviço) |
+| 2 | Cadastrar site no **Google Search Console** e enviar o sitemap | [search.google.com/search-console](https://search.google.com/search-console) | Verificar o domínio e submeter `https://www.fenicks.com.br/sitemap.xml` (já inclui as páginas de serviço). O sitemap facilita a descoberta; a indexação deve ser acompanhada no Search Console |
 | 3 | Criar **Google Business Profile** | [google.com/business](https://www.google.com/business/) | **Seguir o passo a passo pronto em `SEO-GBP.md`** (categorias, serviços, descrição, avaliações, posts) |
 | 4 | Criar e-mail no domínio (**Zoho Mail**, plano grátis) | [zoho.com/mail](https://www.zoho.com/mail/) | Requer acesso ao DNS do domínio (Registro.br?). Criar `contato@fenicks.com.br` |
 | 5 | Passar o link da **página do Facebook** | — | Para adicionar no rodapé e no JSON-LD |
