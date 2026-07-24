@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+        content="Fenicks Automações: o ambiente responde. Cenas, iluminação, clima, segurança e alertas para escritórios, residências e condomínios." />
+    <title>Fenicks Automações — O ambiente responde</title>
+    <link rel="icon" href="images/marca/favicon.png" type="image/png" />
+    <link rel="canonical" href="https://automacao.fenicks.com.br/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <meta property="og:title" content="Fenicks Automações — O ambiente responde" />
+    <meta property="og:description"
+        content="Cenas, iluminação, clima, segurança e alertas para escritórios, residências e condomínios. Diagnóstico gratuito." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://automacao.fenicks.com.br/" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <style>
+        /* ===== Tokens ===== */
+        :root {
+            --noite: #0b1120;
+            --parede: #121b2e;
+            --parede-2: #16213a;
+            --luz: #ffc466;
+            --luz-fraca: rgba(255, 196, 102, 0.14);
+            --fenicks: #3d7bff;
+            --fenicks-soft: rgba(61, 123, 255, 0.14);
+            --alerta: #ff8b66;
+            --texto: #e9edf6;
+            --texto-dim: #8b95aa;
+            --borda: rgba(233, 237, 246, 0.09);
+            --ok: #6ee7a0;
+
+            --amb-1: #0b1120;
+            --amb-2: #0e1526;
+            --amb-glow: rgba(61, 123, 255, 0.05);
+
+            --fonte-display: 'Sora', sans-serif;
+            --fonte-corpo: 'Work Sans', sans-serif;
+            --fonte-mono: 'IBM Plex Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-corpo);
+            color: var(--texto);
+            background:
+                radial-gradient(1100px 600px at 75% -5%, var(--amb-glow), transparent 60%),
+                linear-gradient(180deg, var(--amb-1) 0%, var(--amb-2) 100%);
+            background-attachment: fixed;
+            transition: background 1.2s ease;
+            line-height: 1.6;
+        }
+
+        body[data-cena="expediente"] {
+            --amb-1: #101a30;
+            --amb-2: #13203a;
+            --amb-glow: rgba(255, 196, 102, 0.13);
+        }
+
+        body[data-cena="reuniao"] {
+            --amb-1: #0d1326;
+            --amb-2: #131a33;
+            --amb-glow: rgba(61, 123, 255, 0.16);
+        }
+
+        body[data-cena="fim"] {
+            --amb-1: #080d18;
+            --amb-2: #0a0f1d;
+            --amb-glow: rgba(255, 196, 102, 0.04);
+        }
+
+        body[data-cena="alerta"] {
+            --amb-1: #150f1c;
+            --amb-2: #120d18;
+            --amb-glow: rgba(255, 139, 102, 0.14);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fonte-display);
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            color: var(--fenicks);
+        }
+
+        .mono {
+            font-family: var(--fonte-mono);
+            font-size: .8rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        section {
+            padding: 5.5rem 0;
+        }
+
+        .kicker {
+            font-family: var(--fonte-mono);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            color: var(--luz);
+            margin-bottom: .9rem;
+        }
+
+        .secao-titulo {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            margin-bottom: .75rem;
+        }
+
+        .secao-sub {
+            color: var(--texto-dim);
+            max-width: 620px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== Nav ===== */
+        nav.topo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .9rem 1.25rem;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .marca {
+            font-family: var(--fonte-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--texto);
+            text-decoration: none;
+        }
+
+        .marca span {
+            color: var(--luz);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--texto-dim);
+            text-decoration: none;
+            font-size: .9rem;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--texto);
+        }
+
+        @media (max-width: 800px) {
+            .nav-links a:not(.btn-luz) {
+                display: none;
+            }
+        }
+
+        /* ===== Botões ===== */
+        .btn-luz {
+            display: inline-block;
+            background: var(--luz);
+            color: #1a1207 !important;
+            font-family: var(--fonte-display);
+            font-weight: 600;
+            font-size: .95rem;
+            padding: .7rem 1.4rem;
+            border-radius: 10px;
+            border: 0;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .15s ease, box-shadow .3s ease;
+        }
+
+        .btn-luz:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(255, 196, 102, 0.35);
+        }
+
+        .btn-contorno {
+            display: inline-block;
+            background: transparent;
+            color: var(--texto) !important;
+            font-family: var(--fonte-display);
+            font-weight: 600;
+            font-size: .95rem;
+            padding: .7rem 1.4rem;
+            border-radius: 10px;
+            border: 1px solid var(--borda);
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color .2s ease;
+        }
+
+        .btn-contorno:hover {
+            border-color: var(--texto-dim);
+        }
+
+        .btn-luz:focus-visible,
+        .btn-contorno:focus-visible,
+        .cena-chip:focus-visible,
+        .aba:focus-visible,
+        .diag-opcao:focus-visible {
+            outline: 3px solid var(--fenicks);
+            outline-offset: 2px;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 8.5rem 0 4.5rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+            font-weight: 800;
+            margin-bottom: 1.1rem;
+            text-align: center;
+        }
+
+        .palavra-viva {
+            color: var(--luz);
+            display: inline-block;
+            min-width: 5.2ch;
+            text-align: left;
+        }
+
+        .palavra-viva.troca {
+            animation: palavraSai .45s ease forwards;
+        }
+
+        @keyframes palavraSai {
+            0% { opacity: 1; transform: translateY(0); }
+            49% { opacity: 0; transform: translateY(-12px); }
+            51% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-sub {
+            color: var(--texto-dim);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto 1.8rem;
+            text-align: center;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: .8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== Sala (simulação de ambiente) ===== */
+        .sala-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            background:
+                linear-gradient(rgba(61, 123, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(61, 123, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(160deg, var(--parede) 0%, var(--parede-2) 100%);
+            background-size: 28px 28px, 28px 28px, 100% 100%;
+            border: 1px solid var(--borda);
+            border-radius: 20px;
+            padding: 1.4rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+
+        .sala-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .sala-topo .mono {
+            color: var(--texto-dim);
+        }
+
+        #cenaAtiva {
+            color: var(--luz);
+        }
+
+        .cenas {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .cena-chip {
+            font-family: var(--fonte-mono);
+            font-size: .8rem;
+            color: var(--texto-dim);
+            background: rgba(233, 237, 246, 0.04);
+            border: 1px solid var(--borda);
+            border-radius: 999px;
+            padding: .5rem 1rem;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .cena-chip:hover {
+            color: var(--texto);
+            border-color: var(--texto-dim);
+        }
+
+        .cena-chip.ativa {
+            background: var(--luz-fraca);
+            border-color: var(--luz);
+            color: var(--luz);
+        }
+
+        .sala-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* --- elementos da sala: estados por cena --- */
+        .sala-svg .anim {
+            transition: opacity .9s ease, fill .9s ease;
+        }
+
+        /* céu */
+        #ceuNoite { opacity: 1; }
+        #ceuDia { opacity: 0; }
+        [data-cena="expediente"] #ceuDia, [data-cena="reuniao"] #ceuDia { opacity: 1; }
+        [data-cena="expediente"] #ceuNoite, [data-cena="reuniao"] #ceuNoite { opacity: 0; }
+
+        /* cones de luz */
+        #cone1, #cone2, #brilho1, #brilho2 { opacity: 0; }
+        [data-cena="expediente"] #cone1, [data-cena="expediente"] #cone2,
+        [data-cena="expediente"] #brilho1, [data-cena="expediente"] #brilho2 {
+            opacity: 1;
+            transition-delay: .3s;
+        }
+        [data-cena="reuniao"] #cone2, [data-cena="reuniao"] #brilho2 {
+            opacity: .85;
+            transition-delay: .3s;
+        }
+        [data-cena="alerta"] #luzExterna { opacity: 1; animation: pulsa 1.2s ease-in-out infinite; }
+        #luzExterna { opacity: 0; }
+
+        /* lâmpadas (bulbo) */
+        #lamp1, #lamp2 { fill: #3a4358; }
+        [data-cena="expediente"] #lamp1, [data-cena="expediente"] #lamp2,
+        [data-cena="reuniao"] #lamp2 { fill: var(--luz); }
+
+        /* tela do monitor */
+        #telaMonitor { fill: #1a2337; }
+        [data-cena="reuniao"] #telaMonitor { fill: #7db8ff; transition-delay: .6s; }
+
+        /* LED da fechadura: verde destravada, âmbar ocupada, azul travada */
+        #trancaLed { fill: #3a4358; }
+        [data-cena="expediente"] #trancaLed { fill: var(--ok); transition-delay: .1s; }
+        [data-cena="reuniao"] #trancaLed { fill: var(--luz); }
+        [data-cena="fim"] #trancaLed { fill: var(--fenicks); transition-delay: .9s; }
+
+        /* câmera */
+        #camLed { fill: #3a4358; }
+        #camFeixe { opacity: 0; }
+        [data-cena="fim"] #camLed { fill: var(--fenicks); animation: pisca 2s ease-in-out infinite; }
+        [data-cena="alerta"] #camLed { fill: var(--alerta); animation: pisca .7s ease-in-out infinite; }
+        [data-cena="alerta"] #camFeixe { opacity: .5; }
+
+        /* ar-condicionado */
+        #arLinhas path {
+            stroke-dasharray: 6 6;
+            opacity: 0;
+        }
+        [data-cena="expediente"] #arLinhas path, [data-cena="reuniao"] #arLinhas path {
+            opacity: .7;
+            animation: sopra 1.6s linear infinite;
+        }
+        #arLed { fill: #3a4358; }
+        [data-cena="expediente"] #arLed, [data-cena="reuniao"] #arLed { fill: var(--ok); }
+
+        @keyframes pisca {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .25; }
+        }
+
+        @keyframes pulsa {
+            0%, 100% { opacity: .25; }
+            50% { opacity: .8; }
+        }
+
+        @keyframes sopra {
+            from { stroke-dashoffset: 12; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* toast (celular) */
+        .toast-cel {
+            position: absolute;
+            right: 2rem;
+            bottom: 4.6rem;
+            background: rgba(15, 22, 40, 0.95);
+            border: 1px solid var(--borda);
+            border-left: 3px solid var(--luz);
+            border-radius: 12px;
+            padding: .7rem 1rem;
+            max-width: 300px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .5s ease, transform .5s ease;
+            pointer-events: none;
+        }
+
+        .toast-cel.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        .toast-cel .t-app {
+            font-family: var(--fonte-mono);
+            font-size: .65rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--texto-dim);
+            display: block;
+            margin-bottom: .15rem;
+        }
+
+        .toast-cel .t-msg {
+            font-size: .85rem;
+        }
+
+        @media (max-width: 640px) {
+            .toast-cel {
+                right: 1rem;
+                bottom: 4rem;
+                max-width: 230px;
+            }
+        }
+
+        .sala-log {
+            margin-top: 1rem;
+            border-top: 1px dashed var(--borda);
+            padding-top: .8rem;
+            min-height: 2rem;
+        }
+
+        .sala-log .mono {
+            color: var(--texto-dim);
+            display: block;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity .4s ease, transform .4s ease;
+        }
+
+        .sala-log .mono.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ===== Faixa ===== */
+        .faixa {
+            border-top: 1px solid var(--borda);
+            border-bottom: 1px solid var(--borda);
+            padding: 1.4rem 0;
+        }
+
+        .faixa-inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: .75rem;
+            flex-wrap: wrap;
+            text-align: center;
+            color: var(--texto-dim);
+            font-size: .95rem;
+        }
+
+        .faixa-inner strong {
+            color: var(--texto);
+        }
+
+        /* ===== Casos de uso ===== */
+        .abas {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .aba {
+            font-family: var(--fonte-display);
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--texto-dim);
+            background: transparent;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            padding: .65rem 1.2rem;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .aba:hover {
+            color: var(--texto);
+        }
+
+        .aba.ativa {
+            background: var(--parede);
+            border-color: var(--luz);
+            color: var(--luz);
+        }
+
+        .casos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .caso {
+            background: var(--parede);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: .7rem;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .caso:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 196, 102, 0.35);
+        }
+
+        .caso .quando {
+            font-family: var(--fonte-mono);
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--fenicks);
+        }
+
+        .caso h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .caso p {
+            font-size: .92rem;
+            color: var(--texto-dim);
+            flex: 1;
+        }
+
+        .caso .resultado {
+            font-family: var(--fonte-mono);
+            font-size: .78rem;
+            color: var(--ok);
+        }
+
+        /* ===== Alertas ===== */
+        .alertas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 850px) {
+            .alertas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feed {
+            background: var(--parede);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: .7rem;
+        }
+
+        .notif {
+            background: rgba(233, 237, 246, 0.03);
+            border-left: 3px solid var(--alerta);
+            border-radius: 8px;
+            padding: .7rem .9rem;
+        }
+
+        .notif.resolvida {
+            border-left-color: var(--ok);
+        }
+
+        .notif .hora {
+            font-family: var(--fonte-mono);
+            font-size: .7rem;
+            color: var(--texto-dim);
+            display: block;
+            margin-bottom: .2rem;
+        }
+
+        .notif .msg {
+            font-size: .88rem;
+        }
+
+        /* ===== Passos ===== */
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .passo-card {
+            background: var(--parede);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .passo-num {
+            font-family: var(--fonte-mono);
+            font-size: .75rem;
+            color: var(--luz);
+            display: block;
+            margin-bottom: .8rem;
+        }
+
+        .passo-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: .5rem;
+        }
+
+        .passo-card p {
+            font-size: .92rem;
+            color: var(--texto-dim);
+        }
+
+        .nota-obra {
+            margin-top: 2rem;
+            background: var(--fenicks-soft);
+            border: 1px solid rgba(61, 123, 255, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.3rem;
+            font-size: .95rem;
+        }
+
+        /* ===== Tecnologia ===== */
+        .tec-chips {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin-top: 1.4rem;
+        }
+
+        .tec-chip {
+            font-family: var(--fonte-mono);
+            font-size: .8rem;
+            color: var(--texto-dim);
+            border: 1px solid var(--borda);
+            border-radius: 999px;
+            padding: .45rem 1rem;
+            transition: border-color .2s ease, color .2s ease;
+        }
+
+        .tec-chip:hover {
+            border-color: var(--luz);
+            color: var(--luz);
+        }
+
+        .tec-lista {
+            list-style: none;
+            margin-top: 1.5rem;
+            display: grid;
+            gap: .7rem;
+        }
+
+        .tec-lista li {
+            display: flex;
+            gap: .6rem;
+            font-size: .95rem;
+            color: var(--texto-dim);
+        }
+
+        .tec-lista li::before {
+            content: "✓";
+            color: var(--ok);
+            font-weight: 700;
+        }
+
+        /* ===== Diagnóstico ===== */
+        .diag-shell {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--parede);
+            border: 1px solid var(--borda);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .diag-progresso {
+            height: 4px;
+            background: rgba(233, 237, 246, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .diag-progresso > div {
+            height: 100%;
+            background: var(--luz);
+            transition: width .3s ease;
+            width: 0;
+        }
+
+        #diagPergunta {
+            font-size: 1.15rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .diag-opcoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: .6rem;
+        }
+
+        .diag-opcao {
+            font-family: var(--fonte-corpo);
+            font-size: .92rem;
+            text-align: left;
+            color: var(--texto);
+            background: rgba(233, 237, 246, 0.03);
+            border: 1.5px solid var(--borda);
+            border-radius: 12px;
+            padding: .85rem 1rem;
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+
+        .diag-opcao:hover {
+            border-color: var(--texto-dim);
+        }
+
+        .diag-opcao.selecionada {
+            border-color: var(--luz);
+            background: var(--luz-fraca);
+            color: var(--luz);
+            font-weight: 600;
+        }
+
+        .diag-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.6rem;
+        }
+
+        .diag-voltar {
+            background: none;
+            border: 0;
+            color: var(--texto-dim);
+            cursor: pointer;
+            font-size: .9rem;
+        }
+
+        .diag-voltar:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        #diagRelatorio .bloco {
+            border-left: 3px solid var(--luz);
+            padding-left: 1rem;
+            margin-bottom: 1.3rem;
+            font-size: .95rem;
+        }
+
+        #diagRelatorio .bloco strong {
+            color: var(--texto);
+        }
+
+        #diagRelatorio .bloco,
+        #diagRelatorio li {
+            color: var(--texto-dim);
+        }
+
+        #relRecs {
+            list-style: none;
+            margin-top: .5rem;
+            display: grid;
+            gap: .45rem;
+        }
+
+        #relRecs li::before {
+            content: "→ ";
+            color: var(--luz);
+        }
+
+        .aviso-final {
+            font-size: .78rem;
+            color: var(--texto-dim);
+            margin-top: 1rem;
+        }
+
+        /* ===== Por que / footer ===== */
+        .porque-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .porque-item {
+            border-top: 2px solid var(--luz);
+            padding-top: 1rem;
+        }
+
+        .porque-item h3 {
+            font-size: 1rem;
+            margin-bottom: .35rem;
+        }
+
+        .porque-item p {
+            font-size: .9rem;
+            color: var(--texto-dim);
+        }
+
+        footer {
+            border-top: 1px solid var(--borda);
+            padding: 2rem 0 5rem;
+            text-align: center;
+            color: var(--texto-dim);
+            font-size: .88rem;
+        }
+
+        .zap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 90;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .zap svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, body {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        .oculto {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body data-cena="">
+    <nav class="topo" aria-label="Menu principal">
+        <div class="nav-inner">
+            <a class="marca" href="#topo">Fenicks <span>Automações</span></a>
+            <div class="nav-links">
+                <a href="#casos">Casos de uso</a>
+                <a href="#alertas">Alertas</a>
+                <a href="#como">Como funciona</a>
+                <a href="#tecnologia">Tecnologia</a>
+                <a href="#diagnostico" class="btn-luz" data-track="nav_diagnostico">Diagnóstico gratuito</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="topo">
+        <!-- ===== Hero + simulação ===== -->
+        <header class="hero">
+            <div class="container">
+                <p class="kicker" style="text-align: center;">Fenicks Automações</p>
+                <h1>O ambiente <span class="palavra-viva" id="palavraViva">responde</span>.</h1>
+                <p class="hero-sub">Iluminação, clima, segurança e acesso reagindo sozinhos ao seu dia — em
+                    escritórios, residências e condomínios. Projetado e instalado pela equipe da Fenicks.</p>
+                <div class="hero-ctas">
+                    <a href="#diagnostico" class="btn-luz" data-track="hero_diagnostico">Fazer diagnóstico
+                        gratuito</a>
+                    <a href="https://wa.me/5561998246913?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20automa%C3%A7%C3%A3o%20com%20a%20Fenicks."
+                        class="btn-contorno" target="_blank" rel="noopener" data-track="hero_whatsapp">Falar no
+                        WhatsApp</a>
+                </div>
+
+                <div class="sala-wrap" aria-live="polite">
+                    <div class="sala-topo">
+                        <span class="mono" id="salaHora">--:--</span>
+                        <span class="mono">simulação · cena: <span id="cenaAtiva">nenhuma</span></span>
+                    </div>
+
+                    <div class="cenas" role="group" aria-label="Cenas de demonstração">
+                        <button type="button" class="cena-chip" data-cena="expediente"
+                            data-track="cena_expediente">☀ início do expediente</button>
+                        <button type="button" class="cena-chip" data-cena="reuniao" data-track="cena_reuniao">▸ modo
+                            reunião</button>
+                        <button type="button" class="cena-chip" data-cena="fim" data-track="cena_fim">☾ fim do
+                            dia</button>
+                        <button type="button" class="cena-chip" data-cena="alerta" data-track="cena_alerta">⚠
+                            madrugada, 2h14</button>
+                    </div>
+
+                    <!-- A sala: SVG que reage às cenas -->
+                    <svg class="sala-svg" viewBox="0 0 720 420" role="img"
+                        aria-label="Ilustração de um escritório que reage à cena escolhida">
+                        <defs>
+                            <linearGradient id="gradDia" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7fb2ff" />
+                                <stop offset="100%" stop-color="#ffd9a0" />
+                            </linearGradient>
+                            <linearGradient id="gradNoite" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0a1128" />
+                                <stop offset="100%" stop-color="#1a2440" />
+                            </linearGradient>
+                            <linearGradient id="gradCone" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ffc466" stop-opacity=".55" />
+                                <stop offset="100%" stop-color="#ffc466" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="gradFeixe" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ff8b66" stop-opacity=".6" />
+                                <stop offset="100%" stop-color="#ff8b66" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- estrutura da sala -->
+                        <rect x="0" y="0" width="720" height="330" fill="#1b2540" />
+                        <rect x="0" y="330" width="720" height="90" fill="#141c33" />
+                        <line x1="0" y1="330" x2="720" y2="330" stroke="#0d1426" stroke-width="3" />
+
+                        <!-- janela -->
+                        <g>
+                            <rect x="42" y="64" width="180" height="150" rx="4" fill="#0d1426" />
+                            <rect id="ceuNoite" class="anim" x="50" y="72" width="164" height="134"
+                                fill="url(#gradNoite)" />
+                            <rect id="ceuDia" class="anim" x="50" y="72" width="164" height="134"
+                                fill="url(#gradDia)" />
+                            <circle cx="190" cy="95" r="9" fill="#e9edf6" opacity=".8" />
+                            <rect id="luzExterna" class="anim" x="50" y="72" width="164" height="134" fill="#ffc466" />
+                            <line x1="132" y1="72" x2="132" y2="206" stroke="#0d1426" stroke-width="6" />
+                            <line x1="50" y1="139" x2="214" y2="139" stroke="#0d1426" stroke-width="6" />
+                        </g>
+
+                        <!-- ar-condicionado -->
+                        <g>
+                            <rect x="268" y="52" width="120" height="34" rx="8" fill="#232f4d" />
+                            <rect x="278" y="74" width="100" height="4" rx="2" fill="#0d1426" />
+                            <circle id="arLed" class="anim" cx="376" cy="62" r="3.5" />
+                            <g id="arLinhas" stroke="#7db8ff" stroke-width="2" fill="none">
+                                <path class="anim" d="M290 96 q6 10 0 22" />
+                                <path class="anim" d="M322 96 q6 10 0 22" />
+                                <path class="anim" d="M354 96 q6 10 0 22" />
+                            </g>
+                        </g>
+
+                        <!-- luminárias pendentes + cones de luz -->
+                        <g>
+                            <line x1="300" y1="0" x2="300" y2="120" stroke="#232f4d" stroke-width="3" />
+                            <path d="M282 120 h36 l-8 16 h-20 z" fill="#232f4d" />
+                            <circle id="lamp1" class="anim" cx="300" cy="140" r="7" />
+                            <polygon id="cone1" class="anim" points="300,140 236,330 364,330"
+                                fill="url(#gradCone)" />
+                            <ellipse id="brilho1" class="anim" cx="300" cy="330" rx="70" ry="10" fill="#ffc466"
+                                opacity=".18" />
+
+                            <line x1="490" y1="0" x2="490" y2="120" stroke="#232f4d" stroke-width="3" />
+                            <path d="M472 120 h36 l-8 16 h-20 z" fill="#232f4d" />
+                            <circle id="lamp2" class="anim" cx="490" cy="140" r="7" />
+                            <polygon id="cone2" class="anim" points="490,140 426,330 554,330"
+                                fill="url(#gradCone)" />
+                            <ellipse id="brilho2" class="anim" cx="490" cy="330" rx="70" ry="10" fill="#ffc466"
+                                opacity=".18" />
+                        </g>
+
+                        <!-- mesa + monitor -->
+                        <g>
+                            <rect x="380" y="262" width="210" height="10" rx="3" fill="#232f4d" />
+                            <rect x="392" y="272" width="8" height="58" fill="#1b2540" />
+                            <rect x="570" y="272" width="8" height="58" fill="#1b2540" />
+                            <rect x="452" y="212" width="86" height="46" rx="4" fill="#0d1426" />
+                            <rect id="telaMonitor" class="anim" x="457" y="217" width="76" height="36" rx="2" />
+                            <rect x="488" y="258" width="12" height="6" fill="#0d1426" />
+                        </g>
+
+                        <!-- porta + fechadura -->
+                        <g>
+                            <rect x="622" y="128" width="74" height="202" rx="3" fill="#0d1426" />
+                            <rect x="630" y="136" width="58" height="194" fill="#1f2a48" />
+                            <circle cx="640" cy="234" r="4" fill="#3a4358" />
+                            <circle id="trancaLed" class="anim" cx="659" cy="252" r="5" />
+                        </g>
+
+                        <!-- câmera -->
+                        <g>
+                            <polygon id="camFeixe" class="anim" points="606,60 400,330 660,330"
+                                fill="url(#gradFeixe)" />
+                            <rect x="592" y="34" width="10" height="18" fill="#232f4d" />
+                            <rect x="580" y="48" width="42" height="20" rx="6" fill="#232f4d"
+                                transform="rotate(18 601 58)" />
+                            <circle id="camLed" class="anim" cx="614" cy="66" r="3.5" />
+                        </g>
+                    </svg>
+
+                    <div class="toast-cel" id="toastCel">
+                        <span class="t-app">Fenicks · agora</span>
+                        <span class="t-msg" id="toastMsg"></span>
+                    </div>
+
+                    <div class="sala-log">
+                        <span class="mono show" id="salaLog">› escolha uma cena acima — a sala (e a página) reagem
+                            como um ambiente automatizado</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== Faixa ===== -->
+        <div class="faixa">
+            <div class="container faixa-inner">
+                <span>Uma divisão da <strong>Fenicks Soluções Corporativas</strong> — mais de 30 anos de
+                    infraestrutura, elétrica e ambientes corporativos.</span>
+                <a href="https://www.fenicks.com.br/" target="_blank" rel="noopener"
+                    data-track="faixa_fenicks">Conhecer a Fenicks →</a>
+            </div>
+        </div>
+
+        <!-- ===== Casos de uso ===== -->
+        <section id="casos">
+            <div class="container">
+                <p class="kicker">Casos de uso</p>
+                <h2 class="secao-titulo">O que o seu ambiente faria sozinho</h2>
+                <p class="secao-sub">Cada projeto define suas próprias regras. Estes são exemplos do que instalamos —
+                    escolha o seu mundo:</p>
+
+                <div class="abas" role="tablist" aria-label="Tipos de ambiente">
+                    <button class="aba ativa" role="tab" aria-selected="true" data-mundo="escritorio"
+                        data-track="aba_escritorio">🏢 Escritórios</button>
+                    <button class="aba" role="tab" aria-selected="false" data-mundo="residencia"
+                        data-track="aba_residencia">🏠 Residências</button>
+                    <button class="aba" role="tab" aria-selected="false" data-mundo="condominio"
+                        data-track="aba_condominio">🏗 Condomínios</button>
+                </div>
+
+                <div class="casos-grid" data-painel="escritorio">
+                    <div class="caso">
+                        <span class="quando">Quando · o primeiro chega</span>
+                        <h3>O escritório abre sozinho</h3>
+                        <p>A primeira pessoa autorizada chega, a porta destrava, luzes das zonas de trabalho acendem e
+                            o ar liga na temperatura padrão. Ninguém abre nada no escuro.</p>
+                        <span class="resultado">✓ pronto antes do café</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · a reunião começa</span>
+                        <h3>Modo reunião num toque</h3>
+                        <p>Um toque no painel da sala: luzes na intensidade certa, tela ligada, ar ajustado e aviso de
+                            "ocupada" na porta. No fim, tudo volta ao normal.</p>
+                        <span class="resultado">✓ sala pronta em segundos</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · o expediente termina</span>
+                        <h3>Fim do dia sem ronda</h3>
+                        <p>No horário definido — ou pelo celular — luzes e ar desligam em sequência, câmeras entram em
+                            vigilância e a fechadura trava. Confirmação no seu celular.</p>
+                        <span class="resultado">✓ "tudo fechado" às 19:02</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · algo foge do padrão</span>
+                        <h3>O esquecido não fica ligado</h3>
+                        <p>Ar da sala 3 ligado às 22h? Porta dos fundos aberta há 10 minutos? O sistema avisa — ou
+                            resolve sozinho, conforme a regra que você escolher.</p>
+                        <span class="resultado">✓ anomalia tratada na hora</span>
+                    </div>
+                </div>
+
+                <div class="casos-grid oculto" data-painel="residencia">
+                    <div class="caso">
+                        <span class="quando">Quando · você chega em casa</span>
+                        <h3>Chegada iluminada</h3>
+                        <p>O portão reconhece você, a entrada acende, o clima ajusta e sua playlist começa. Sacola na
+                            mão, zero interruptor.</p>
+                        <span class="resultado">✓ casa acesa antes de você entrar</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · começa o filme</span>
+                        <h3>Modo cinema</h3>
+                        <p>"Modo cinema" apaga as luzes da sala aos poucos, fecha cortinas e deixa só a luz de apoio.
+                            Pausou? Meia-luz volta sozinha.</p>
+                        <span class="resultado">✓ sessão sem levantar do sofá</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · você viaja</span>
+                        <h3>Casa que parece ocupada</h3>
+                        <p>Luzes acendem e apagam em padrão realista, câmeras avisam qualquer movimento e você abre o
+                            portão para a diarista direto do celular, de onde estiver.</p>
+                        <span class="resultado">✓ presença simulada todas as noites</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · é dia de sol</span>
+                        <h3>Área externa no piloto</h3>
+                        <p>Piscina filtrando no horário certo, irrigação só quando não choveu, iluminação do jardim ao
+                            pôr do sol. Manutenção vira rotina automática.</p>
+                        <span class="resultado">✓ piscina pronta no fim de semana</span>
+                    </div>
+                </div>
+
+                <div class="casos-grid oculto" data-painel="condominio">
+                    <div class="caso">
+                        <span class="quando">Quando · alguém entra na garagem</span>
+                        <h3>Luz onde tem gente</h3>
+                        <p>Corredores e garagem acendem por presença, zona a zona — e apagam sozinhos. Área comum vazia
+                            não desperdiça.</p>
+                        <span class="resultado">✓ conta de luz das áreas comuns menor</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · a bomba trabalha demais</span>
+                        <h3>Equipamentos vigiados</h3>
+                        <p>Bomba d'água rodando além do padrão pode ser vazamento. O zelador recebe o alerta antes de
+                            virar prejuízo.</p>
+                        <span class="resultado">✓ manutenção antes da falha</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · escurece</span>
+                        <h3>Fachada pontual</h3>
+                        <p>Iluminação de fachada e jardins acompanha o pôr do sol o ano inteiro — sem depender de
+                            alguém lembrar de ligar e desligar.</p>
+                        <span class="resultado">✓ acesa ao anoitecer, apagada ao amanhecer</span>
+                    </div>
+                    <div class="caso">
+                        <span class="quando">Quando · chega visita ou entrega</span>
+                        <h3>Acesso com registro</h3>
+                        <p>Portões e portas com controle eletrônico e histórico de quem entrou e quando — visibilidade
+                            para a administração, praticidade para moradores.</p>
+                        <span class="resultado">✓ cada acesso registrado</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Alertas ===== -->
+        <section id="alertas">
+            <div class="container alertas-grid">
+                <div>
+                    <p class="kicker">Monitoramento</p>
+                    <h2 class="secao-titulo">Anomalias não passam despercebidas</h2>
+                    <p class="secao-sub" style="margin-bottom: 1rem;">Automação não é só conforto — é o ambiente se
+                        vigiando. Equipamento ligado fora de hora, porta aberta além do normal, consumo fora do
+                        padrão: você fica sabendo na hora, no celular.</p>
+                    <p style="color: var(--texto-dim); font-size: .95rem;">E para cada alerta, você escolhe: só avisar,
+                        ou já resolver sozinho.</p>
+                </div>
+                <div class="feed" aria-label="Exemplos de alertas">
+                    <div class="notif resolvida">
+                        <span class="hora">22:47 · quinta-feira</span>
+                        <span class="msg">Ar da sala 3 ligado após o expediente — <strong>desligado
+                                automaticamente</strong> ✓</span>
+                    </div>
+                    <div class="notif">
+                        <span class="hora">14:12 · sábado</span>
+                        <span class="msg">Porta dos fundos aberta há 10 minutos — notificação enviada ao
+                            responsável</span>
+                    </div>
+                    <div class="notif">
+                        <span class="hora">03:26 · terça-feira</span>
+                        <span class="msg">Bomba d'água rodando há 40 min (padrão: 15 min) — possível vazamento</span>
+                    </div>
+                    <div class="notif resolvida">
+                        <span class="hora">19:05 · sexta-feira</span>
+                        <span class="msg">Fim de expediente executado — 14 dispositivos desligados, ambiente
+                            travado ✓</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Como funciona ===== -->
+        <section id="como">
+            <div class="container">
+                <p class="kicker">Processo</p>
+                <h2 class="secao-titulo">Do incômodo ao ambiente pronto</h2>
+                <p class="secao-sub">Três etapas, um responsável — a mesma equipe que projeta é a que instala e
+                    configura.</p>
+                <div class="passos">
+                    <div class="passo-card">
+                        <span class="passo-num">etapa 01 · diagnóstico</span>
+                        <h3>Você conta o que incomoda</h3>
+                        <p>Pelo formulário aqui do site ou pelo WhatsApp. Visitamos ou avaliamos remotamente, sem
+                            compromisso.</p>
+                    </div>
+                    <div class="passo-card">
+                        <span class="passo-num">etapa 02 · proposta</span>
+                        <h3>Escopo claro, sem letra miúda</h3>
+                        <p>Equipamentos, infraestrutura necessária e o que cada cenário vai fazer no seu dia a dia —
+                            tudo por escrito.</p>
+                    </div>
+                    <div class="passo-card">
+                        <span class="passo-num">etapa 03 · instalação</span>
+                        <h3>Equipe própria, do cabo ao app</h3>
+                        <p>Elétrica e rede pela equipe Fenicks; configuração, testes e treinamento no uso com você.</p>
+                    </div>
+                </div>
+                <div class="nota-obra">
+                    💡 Vai reformar? Melhor ainda — a infraestrutura de automação nasce embutida na obra, sem
+                    quebra-quebra depois. A Fenicks também faz
+                    <a href="https://www.fenicks.com.br/servicos/gestao-de-obras/" target="_blank" rel="noopener"
+                        data-track="link_gestao_obras">gestão de obras</a>.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Tecnologia ===== -->
+        <section id="tecnologia">
+            <div class="container">
+                <p class="kicker">Tecnologia</p>
+                <h2 class="secao-titulo">Aberta por princípio</h2>
+                <p class="secao-sub">Sistema fechado é refém do fornecedor. A gente monta o contrário:</p>
+                <ul class="tec-lista">
+                    <li>Padrões abertos de mercado — seu sistema não morre se um fabricante sumir</li>
+                    <li>Integra o que você já tem: câmeras, alarmes e dispositivos compatíveis são aproveitados</li>
+                    <li>Automações essenciais rodam localmente — continuam funcionando se a internet cair</li>
+                    <li>Sem mensalidade obrigatória para o sistema ser seu</li>
+                    <li>Um app só para tudo — e painéis físicos onde fizer sentido</li>
+                </ul>
+                <div class="tec-chips" aria-label="Tecnologias e integrações">
+                    <span class="tec-chip">Zigbee</span>
+                    <span class="tec-chip">Wi-Fi</span>
+                    <span class="tec-chip">Matter</span>
+                    <span class="tec-chip">Alexa</span>
+                    <span class="tec-chip">Google Home</span>
+                    <span class="tec-chip">câmeras IP</span>
+                    <span class="tec-chip">sensores</span>
+                    <span class="tec-chip">fechaduras</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Diagnóstico ===== -->
+        <section id="diagnostico">
+            <div class="container">
+                <p class="kicker" style="text-align: center;">Diagnóstico gratuito</p>
+                <h2 class="secao-titulo" style="text-align: center;">Seu mapa de automação em 6 respostas</h2>
+                <p class="secao-sub" style="text-align: center; margin-left: auto; margin-right: auto;">Sem cadastro,
+                    sem e-mail — o resultado aparece na hora.</p>
+
+                <div class="diag-shell">
+                    <div id="diagForm">
+                        <div class="diag-progresso" aria-hidden="true">
+                            <div id="diagBarra"></div>
+                        </div>
+                        <p class="mono" id="diagContador" style="color: var(--texto-dim); margin-bottom: .5rem;">
+                            pergunta 1/6</p>
+                        <h3 id="diagPergunta"></h3>
+                        <div class="diag-opcoes" id="diagOpcoes"></div>
+                        <p class="mono" id="diagDica" style="color: var(--texto-dim); margin-top: .8rem;"></p>
+                        <div class="diag-nav">
+                            <button type="button" class="diag-voltar" id="diagVoltar" disabled>← voltar</button>
+                            <button type="button" class="btn-luz oculto" id="diagAvancar">Avançar</button>
+                        </div>
+                    </div>
+
+                    <div id="diagRelatorio" class="oculto">
+                        <p class="kicker">Seu diagnóstico inicial</p>
+                        <h3 id="relTitulo" style="margin-bottom: 1.4rem;"></h3>
+                        <div class="bloco" id="relLeitura"></div>
+                        <div class="bloco">
+                            <strong>Automações típicas para o seu caso:</strong>
+                            <ul id="relRecs"></ul>
+                        </div>
+                        <div class="bloco" id="relInfra"></div>
+                        <div class="bloco" id="relMomento"></div>
+                        <a href="#" class="btn-luz" id="relWhats" target="_blank" rel="noopener"
+                            data-track="diag_whatsapp" style="display: block; text-align: center;">Receber no WhatsApp
+                            e agendar avaliação</a>
+                        <button type="button" class="diag-voltar" id="diagRefazer" style="margin-top: .8rem;">↺ refazer
+                            diagnóstico</button>
+                        <p class="aviso-final">Estimativa inicial baseada nas suas respostas. O escopo real é definido
+                            após avaliação técnica, sem compromisso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Por que a Fenicks ===== -->
+        <section>
+            <div class="container">
+                <p class="kicker">Por que a Fenicks</p>
+                <h2 class="secao-titulo" style="margin-bottom: 2.5rem;">Automação de quem já constrói ambientes</h2>
+                <div class="porque-grid">
+                    <div class="porque-item">
+                        <h3>30+ anos de campo</h3>
+                        <p>Infraestrutura, elétrica e ambientes corporativos — bancos, indústrias e escritórios em todo
+                            o Brasil.</p>
+                    </div>
+                    <div class="porque-item">
+                        <h3>Do cabo ao app</h3>
+                        <p>Projeto, instalação elétrica, rede e configuração na mesma mão. Um responsável, não três
+                            fornecedores.</p>
+                    </div>
+                    <div class="porque-item">
+                        <h3>Sem aprisionamento</h3>
+                        <p>Tecnologia aberta e padrão de mercado. O sistema é seu — sem mensalidade obrigatória.</p>
+                    </div>
+                    <div class="porque-item">
+                        <h3>Osasco, SP e Brasil</h3>
+                        <p>Sede em Osasco/SP, atendimento na Grande São Paulo e, conforme o projeto, em todo o país.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: .4rem;">Fenicks Automações é uma divisão da <a
+                    href="https://www.fenicks.com.br/" target="_blank" rel="noopener">Fenicks Soluções
+                    Corporativas</a>.</p>
+            <p>&copy; <span id="ano"></span> Fenicks. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5561998246913?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20automa%C3%A7%C3%A3o%20com%20a%20Fenicks."
+        class="zap" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-track="whatsapp_float">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.83 14.12c-.25.7-1.45 1.34-2.02 1.42-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.05-2.49.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.72-.17 1.42z"/>
+        </svg>
+    </a>
+
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
+
+        // relógio
+        function atualizaHora() {
+            document.getElementById('salaHora').textContent =
+                new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+        atualizaHora();
+        setInterval(atualizaHora, 30000);
+
+        // ===== Tipografia cinética do headline =====
+        const PALAVRAS = ['responde', 'acende', 'protege', 'avisa', 'desliga'];
+        const palavraViva = document.getElementById('palavraViva');
+        let idxPalavra = 0;
+        const reduzMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduzMotion) {
+            setInterval(() => {
+                palavraViva.classList.add('troca');
+                setTimeout(() => {
+                    idxPalavra = (idxPalavra + 1) % PALAVRAS.length;
+                    palavraViva.textContent = PALAVRAS[idxPalavra];
+                }, 220);
+                setTimeout(() => palavraViva.classList.remove('troca'), 500);
+            }, 2600);
+        }
+
+        // ===== Cenas: sala SVG + página inteira reagem =====
+        const CENAS = {
+            expediente: {
+                nome: 'início do expediente',
+                toast: '✓ Escritório pronto — luzes, ar e acesso liberados',
+                logs: [
+                    '› porta destravada: primeira pessoa autorizada chegou',
+                    '› luzes das zonas de trabalho acesas',
+                    '› climatização ligada a 23°C',
+                    '› notificação enviada: escritório pronto ✓'
+                ]
+            },
+            reuniao: {
+                nome: 'modo reunião',
+                toast: '▸ Sala de reunião pronta — tela ligada, "ocupada" na porta',
+                logs: [
+                    '› luzes da sala em modo apresentação',
+                    '› tela ligada na entrada do notebook',
+                    '› ar da sala ajustado para 22°C',
+                    '› aviso "ocupada" ativado na porta'
+                ]
+            },
+            fim: {
+                nome: 'fim do dia',
+                toast: '✓ Tudo fechado — 14 dispositivos desligados, ambiente travado',
+                logs: [
+                    '› luzes desligando, zona a zona',
+                    '› climatização desligada',
+                    '› câmeras em modo vigilância',
+                    '› fechadura travada · notificação enviada ✓'
+                ]
+            },
+            alerta: {
+                nome: 'madrugada, 2h14',
+                toast: '🚨 Movimento detectado — clipe gravado e enviado ao seu celular',
+                logs: [
+                    '› 02:14 — sensor externo disparou',
+                    '› luz externa acesa na hora',
+                    '› câmera gravando, clipe salvo',
+                    '› alerta com foto enviado ao seu celular 🚨'
+                ]
+            }
+        };
+
+        const salaLog = document.getElementById('salaLog');
+        const toastCel = document.getElementById('toastCel');
+        const toastMsg = document.getElementById('toastMsg');
+        const cenaAtiva = document.getElementById('cenaAtiva');
+        let logTimeouts = [];
+
+        document.querySelectorAll('.cena-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.cena-chip').forEach(c => c.classList.remove('ativa'));
+                chip.classList.add('ativa');
+                const cena = CENAS[chip.dataset.cena];
+
+                // a sala e a página inteira mudam
+                document.body.dataset.cena = chip.dataset.cena;
+                document.querySelector('.sala-wrap').dataset.cena = chip.dataset.cena;
+                cenaAtiva.textContent = cena.nome;
+
+                // sequência de log + toast no final
+                logTimeouts.forEach(clearTimeout);
+                logTimeouts = [];
+                toastCel.classList.remove('show');
+                cena.logs.forEach((linha, i) => {
+                    logTimeouts.push(setTimeout(() => {
+                        salaLog.classList.remove('show');
+                        setTimeout(() => {
+                            salaLog.textContent = linha;
+                            salaLog.classList.add('show');
+                        }, 150);
+                        if (i === cena.logs.length - 1) {
+                            logTimeouts.push(setTimeout(() => {
+                                toastMsg.textContent = cena.toast;
+                                toastCel.classList.add('show');
+                            }, 600));
+                        }
+                    }, i * 950));
+                });
+            });
+        });
+
+        // ===== Abas de casos de uso =====
+        document.querySelectorAll('.aba').forEach(aba => {
+            aba.addEventListener('click', () => {
+                document.querySelectorAll('.aba').forEach(a => {
+                    a.classList.remove('ativa');
+                    a.setAttribute('aria-selected', 'false');
+                });
+                aba.classList.add('ativa');
+                aba.setAttribute('aria-selected', 'true');
+                document.querySelectorAll('[data-painel]').forEach(p => {
+                    p.classList.toggle('oculto', p.dataset.painel !== aba.dataset.mundo);
+                });
+            });
+        });
+
+        // ===== Diagnóstico (árvore de regras, 100% no navegador) =====
+        const PERGUNTAS = [
+            {
+                id: 'tipo', texto: 'Qual é o tipo de imóvel?', multi: false,
+                opcoes: [
+                    { v: 'escritorio', t: '🏢 Escritório ou comércio' },
+                    { v: 'residencia', t: '🏠 Residência' },
+                    { v: 'condominio', t: '🏗 Condomínio ou prédio' },
+                    { v: 'galpao', t: '🏭 Galpão ou indústria' }
+                ]
+            },
+            {
+                id: 'porte', texto: 'Qual o porte aproximado?', multi: false,
+                opcoes: [
+                    { v: 'pequeno', t: 'Pequeno (até ~100 m²)' },
+                    { v: 'medio', t: 'Médio (100 a 500 m²)' },
+                    { v: 'grande', t: 'Grande (mais de 500 m²)' }
+                ]
+            },
+            {
+                id: 'dores', texto: 'O que mais incomoda hoje?', multi: true, max: 2,
+                dica: 'pode escolher até 2',
+                opcoes: [
+                    { v: 'seguranca', t: '🔒 Segurança' },
+                    { v: 'conforto', t: '🛋 Conforto e praticidade' },
+                    { v: 'desperdicio', t: '💡 Desperdício (luz/ar ligados à toa)' },
+                    { v: 'processos', t: '🔑 Processos manuais (portões, chaves, rotinas)' }
+                ]
+            },
+            {
+                id: 'existente', texto: 'O que já existe no imóvel?', multi: false,
+                opcoes: [
+                    { v: 'nada', t: 'Nada de automação ou segurança' },
+                    { v: 'cameras', t: 'Câmeras e/ou alarme' },
+                    { v: 'automacao', t: 'Alguma automação (Alexa/Google etc.)' }
+                ]
+            },
+            {
+                id: 'momento', texto: 'Qual o momento do imóvel?', multi: false,
+                opcoes: [
+                    { v: 'obra', t: '🚧 Obra ou reforma em andamento' },
+                    { v: 'planejada', t: '📐 Reforma planejada' },
+                    { v: 'pronto', t: '✅ Pronto, sem obra prevista' }
+                ]
+            },
+            {
+                id: 'prazo', texto: 'Para quando você quer resolver?', multi: false,
+                opcoes: [
+                    { v: 'agora', t: 'Quero resolver agora' },
+                    { v: 'trimestre', t: 'Nos próximos 3 meses' },
+                    { v: 'pesquisando', t: 'Ainda pesquisando' }
+                ]
+            }
+        ];
+
+        const LABELS = {
+            escritorio: 'um escritório/comércio', residencia: 'uma residência',
+            condominio: 'um condomínio/prédio', galpao: 'um galpão/indústria',
+            pequeno: 'pequeno porte', medio: 'médio porte', grande: 'grande porte',
+            seguranca: 'segurança', conforto: 'conforto e praticidade',
+            desperdicio: 'desperdício de energia', processos: 'processos manuais'
+        };
+
+        const RECS = {
+            seguranca: [
+                'Câmeras com detecção inteligente de pessoas e veículos, com alertas no celular',
+                'Sensores de abertura e movimento integrados às câmeras',
+                'Controle de acesso: fechaduras eletrônicas e registro de quem entra e sai'
+            ],
+            conforto: [
+                'Cenas de iluminação prontas para cada momento do dia',
+                'Climatização por presença e horário, sem depender de ninguém lembrar',
+                'Controle central pelo celular — tudo em um lugar só'
+            ],
+            desperdicio: [
+                'Desligamento automático de luz e ar por horário e presença',
+                'Alertas de equipamento ligado fora do padrão ou fora de horário',
+                'Rotinas de fim de expediente que desligam tudo em sequência'
+            ],
+            processos: [
+                'Portões e fechaduras conectados, acionados pelo celular ou por rotina',
+                'Rotinas automáticas para tarefas repetitivas (abrir, fechar, ligar, desligar)',
+                'Notificações de porta/portão aberto além do tempo normal'
+            ]
+        };
+
+        const REC_ALERTAS = 'Monitoramento de anomalias: avisos no celular quando algo foge do padrão';
+
+        const INFRA = {
+            nada: 'Você partiria do zero — o que é ótimo: o projeto já nasce integrado, sem remendos.',
+            cameras: 'Suas câmeras e/ou alarme atuais possivelmente podem ser aproveitados e integrados — avaliamos na visita técnica.',
+            automacao: 'A automação que você já tem provavelmente pode ser incorporada ao projeto — avaliamos a compatibilidade na visita técnica.'
+        };
+
+        const MOMENTO = {
+            obra: 'Você está no melhor momento possível: com a obra aberta, a infraestrutura de automação nasce embutida, sem quebra-quebra depois. A Fenicks também faz <a href="https://www.fenicks.com.br/servicos/gestao-de-obras/" target="_blank" rel="noopener">gestão de obras</a> — dá para integrar tudo.',
+            planejada: 'Como a reforma ainda vai acontecer, vale planejar a automação junto — a infraestrutura entra no projeto da obra e sai mais barata do que instalar depois.',
+            pronto: 'Sem obra prevista, o caminho são soluções sem fio (sensores e módulos wireless) — instalação limpa, sem quebrar nada.'
+        };
+
+        let respostas = {};
+        let perguntaAtual = 0;
+
+        const elPergunta = document.getElementById('diagPergunta');
+        const elOpcoes = document.getElementById('diagOpcoes');
+        const elContador = document.getElementById('diagContador');
+        const elBarra = document.getElementById('diagBarra');
+        const elDica = document.getElementById('diagDica');
+        const elVoltar = document.getElementById('diagVoltar');
+        const elAvancar = document.getElementById('diagAvancar');
+
+        function renderPergunta() {
+            const p = PERGUNTAS[perguntaAtual];
+            elContador.textContent = `pergunta ${perguntaAtual + 1}/${PERGUNTAS.length}`;
+            elBarra.style.width = `${(perguntaAtual / PERGUNTAS.length) * 100}%`;
+            elPergunta.textContent = p.texto;
+            elDica.textContent = p.dica || '';
+            elVoltar.disabled = perguntaAtual === 0;
+            elAvancar.classList.toggle('oculto', !p.multi);
+            elOpcoes.innerHTML = '';
+            const selecionadas = respostas[p.id] || (p.multi ? [] : null);
+            p.opcoes.forEach(op => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'diag-opcao';
+                btn.textContent = op.t;
+                const estaSelecionada = p.multi ? selecionadas.includes(op.v) : selecionadas === op.v;
+                if (estaSelecionada) btn.classList.add('selecionada');
+                btn.addEventListener('click', () => {
+                    if (p.multi) {
+                        const atual = respostas[p.id] || [];
+                        if (atual.includes(op.v)) {
+                            respostas[p.id] = atual.filter(v => v !== op.v);
+                            btn.classList.remove('selecionada');
+                        } else if (atual.length < (p.max || 99)) {
+                            respostas[p.id] = [...atual, op.v];
+                            btn.classList.add('selecionada');
+                        }
+                        elAvancar.disabled = !(respostas[p.id] || []).length;
+                    } else {
+                        respostas[p.id] = op.v;
+                        avancar();
+                    }
+                });
+                elOpcoes.appendChild(btn);
+            });
+            if (p.multi) elAvancar.disabled = !(respostas[p.id] || []).length;
+        }
+
+        function avancar() {
+            if (perguntaAtual < PERGUNTAS.length - 1) {
+                perguntaAtual += 1;
+                renderPergunta();
+            } else {
+                gerarRelatorio();
+            }
+        }
+
+        elAvancar.addEventListener('click', avancar);
+        elVoltar.addEventListener('click', () => {
+            if (perguntaAtual > 0) {
+                perguntaAtual -= 1;
+                renderPergunta();
+            }
+        });
+
+        function gerarRelatorio() {
+            document.getElementById('diagForm').classList.add('oculto');
+            document.getElementById('diagRelatorio').classList.remove('oculto');
+
+            const dores = respostas.dores || [];
+            const doresTxt = dores.map(d => LABELS[d]).join(' e ');
+
+            document.getElementById('relTitulo').textContent =
+                `Automação para ${LABELS[respostas.tipo]} de ${LABELS[respostas.porte]}`;
+
+            document.getElementById('relLeitura').innerHTML =
+                `<strong>Sua situação:</strong> ${LABELS[respostas.tipo]} de ${LABELS[respostas.porte]}, ` +
+                `com foco em <strong>${doresTxt}</strong>.`;
+
+            const relRecs = document.getElementById('relRecs');
+            relRecs.innerHTML = '';
+            const recs = [];
+            dores.forEach(d => recs.push(...RECS[d].slice(0, dores.length === 1 ? 3 : 2)));
+            recs.push(REC_ALERTAS);
+            recs.forEach(r => {
+                const li = document.createElement('li');
+                li.textContent = r;
+                relRecs.appendChild(li);
+            });
+
+            document.getElementById('relInfra').innerHTML =
+                `<strong>Sobre o que você já tem:</strong> ${INFRA[respostas.existente]}`;
+            document.getElementById('relMomento').innerHTML =
+                `<strong>Sobre o momento:</strong> ${MOMENTO[respostas.momento]}`;
+
+            const RESUMO_LABELS = {
+                nada: 'nada instalado', cameras: 'câmeras/alarme', automacao: 'já tem alguma automação',
+                obra: 'obra/reforma em andamento', planejada: 'reforma planejada', pronto: 'imóvel pronto',
+                agora: 'quero resolver agora', trimestre: 'próximos 3 meses', pesquisando: 'pesquisando'
+            };
+            const resumo = `Olá! Fiz o diagnóstico no site Fenicks Automações.\n` +
+                `• Imóvel: ${LABELS[respostas.tipo]} (${LABELS[respostas.porte]})\n` +
+                `• Foco: ${doresTxt}\n` +
+                `• Já existe: ${RESUMO_LABELS[respostas.existente]}\n` +
+                `• Momento: ${RESUMO_LABELS[respostas.momento]} | Prazo: ${RESUMO_LABELS[respostas.prazo]}\n` +
+                `Quero agendar uma avaliação.`;
+            document.getElementById('relWhats').href =
+                `https://wa.me/5561998246913?text=${encodeURIComponent(resumo)}`;
+        }
+
+        document.getElementById('diagRefazer').addEventListener('click', () => {
+            respostas = {};
+            perguntaAtual = 0;
+            document.getElementById('diagRelatorio').classList.add('oculto');
+            document.getElementById('diagForm').classList.remove('oculto');
+            renderPergunta();
+        });
+
+        renderPergunta();
+
+        // ===== Reveal por scroll =====
+        const revelador = new IntersectionObserver((entradas) => {
+            entradas.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('show');
+                    revelador.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('section .container > *').forEach(el => {
+            el.classList.add('reveal');
+            revelador.observe(el);
+        });
+
+        // ===== Rastreamento (GA4 entra depois) =====
+        document.querySelectorAll('[data-track]').forEach(el => {
+            el.addEventListener('click', () => {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'cta_click', { cta_name: el.dataset.track, cta_location: 'automacao' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
